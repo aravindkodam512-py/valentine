@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffe6eb, #ffd6e0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      position: relative;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      position: absolute;
+      background: #ff8095;
+      color: white;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-700px); opacity: 0; }
+    }
+
+    .congrats-img {
+      max-width: 220px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); }
+      100% { transform: translateY(800px) rotate(720deg); }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h2>Will you be my Valentine, Spandana? 💖</h2>
+  <button class="yes" id="yesBtn">Yes</button>
+  <button class="no" id="noBtn">No</button>
+</div>
+
+<script>
+
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const card = document.getElementById("card");
+
+  let yesSize = 1;
+
+  function moveButton(button) {
+    const width = button.offsetWidth;
+    const height = button.offsetHeight;
+
+    const x = Math.random() * (window.innerWidth - width - 20);
+    const y = Math.random() * (window.innerHeight - height - 20);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+  }
+
+  function dodgeNo() {
+    moveButton(noBtn);
+
+    // Make YES button grow slightly every time
+    yesSize += 0.1;
+    yesBtn.style.transform = `scale(${yesSize})`;
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseover", dodgeNo);
+
+  // iPhone / Touch
+  noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    dodgeNo();
+  });
+
+  yesBtn.addEventListener("click", yesClicked);
+
+  function yesClicked() {
+    card.innerHTML = `
+      <h2>🎉 She Said YES! 🎉</h2>
+      <p>You just made Aravind the happiest person alive 💕</p>
+      <img src="https://i.postimg.cc/PrndrG0V/IMG-9724.jpg" class="congrats-img">
+    `;
+
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    for(let i = 0; i < 100; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = randomColor();
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(confetti);
+
+      setTimeout(() => confetti.remove(), 5000);
+    }
+  }
+
+  function randomColor() {
+    const colors = ["#ff4d6d", "#ff99c2", "#ffd6e0", "#ff1a53", "#ffb3c6"];
+    return colors[Math.floor(Math.random() * colors.length)];
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    heart.style.color = randomColor();
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }, 400);
+
+</script>
+
+</body>
+</html>
